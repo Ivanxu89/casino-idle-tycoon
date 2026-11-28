@@ -48,6 +48,7 @@ function placeMachine(type, i) {
   cancelPick(); closeModal();
   selected = i; renderPanel();
   save();
+  if (TYPES[type].cat === 'slot') playTip();
 }
 function doUpgrade(i) {
   const r = S.room, m = S.machines[r][i];

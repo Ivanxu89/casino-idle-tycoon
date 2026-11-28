@@ -9,9 +9,11 @@ const Host = (() => {
   el.id = 'host'; el.className = 'host hidden';
   el.innerHTML = `<div class="host-fig"><div class="host-spr"></div></div>
     <div class="host-bub"><div class="host-name">Tu anfitrión</div><div class="host-txt"></div>
-    <div class="host-btns"><button class="btn btn-dark btn-sm host-skip">Saltar</button><button class="btn btn-gold host-next">Siguiente ▶</button></div></div>`;
+    <div class="host-btns"><button class="btn btn-dark btn-sm host-skip">Saltar</button><button class="btn btn-gold host-next">Siguiente ▶</button></div></div>
+    <div class="host-ring hidden"><div class="host-copy"></div><div class="host-hand">👆</div></div>`;
   document.body.appendChild(el);
   const spr = el.querySelector('.host-spr'), txt = el.querySelector('.host-txt'), next = el.querySelector('.host-next'), skip = el.querySelector('.host-skip');
+  const ring = el.querySelector('.host-ring'), bub = el.querySelector('.host-bub');
   let steps = [], i = 0, done = null, typing = 0, full = '', pose = 'talk', t0 = 0, raf = 0;
 
   const frameFor = t => {
@@ -25,6 +27,24 @@ const Host = (() => {
     // respira y se balancea un poco; al hablar, botecitos
     const talking = typing < full.length;
     spr.style.transform = `translateY(${(talking ? -Math.abs(Math.sin(t * 9)) * 6 : Math.sin(t * 2) * 3).toFixed(1)}px) rotate(${(Math.sin(t * 1.6) * 1.2).toFixed(2)}deg)`;
+    // paso con «point»: aro dorado y mano sobre ese botón (sigue al botón si se mueve)
+    const tgt = steps[i] && steps[i].point && document.querySelector(steps[i].point);
+    ring.classList.toggle('hidden', !tgt); el.classList.toggle('pointing', !!tgt);
+    if (tgt) {
+      const b = tgt.getBoundingClientRect();
+      Object.assign(ring.style, { left: b.left - 8 + 'px', top: b.top - 8 + 'px', width: b.width + 16 + 'px', height: b.height + 16 + 'px' });
+      // copia del botón encima de la capa oscura, para que se vea con todo su color
+      if (ring._src !== tgt) {
+        ring._src = tgt; const cp = tgt.cloneNode(true); cp.removeAttribute('id');
+        Object.assign(cp.style, { display: 'flex', justifyContent: 'space-between', alignItems: 'center' });
+        ring.querySelector('.host-copy').replaceChildren(cp);
+      }
+      // el bocadillo no debe tapar el botón: si se cruzan, se estrecha hasta quedar a su izquierda
+      bub.style.maxWidth = ''; const bb = bub.getBoundingClientRect();
+      if (bb.right > b.left - 20 && bb.bottom > b.top && bb.top < b.bottom) bub.style.maxWidth = Math.max(220, b.left - 28 - bb.left) + 'px';
+      const c = ring.querySelector('.host-copy'); Object.assign(c.style, { width: b.width + 'px', height: b.height + 'px' });
+      c.firstChild && Object.assign(c.firstChild.style, { width: '100%', height: '100%', margin: 0 });
+    } else { ring._src = null; bub.style.maxWidth = ''; }
     if (talking) { typing = Math.min(full.length, typing + 1.4); txt.textContent = full.slice(0, Math.floor(typing)); }
     raf = requestAnimationFrame(loop);
   }
@@ -55,6 +75,17 @@ const Host = (() => {
     get open() { return !el.classList.contains('hidden'); },
   };
 })();
+
+// Jugar tú mismo: la primera vez que colocas una tragaperras, el anfitrión señala el botón «Jugar» del panel
+function playTip() {
+  if (S.playTip) return;
+  S.playTip = true; save();
+  setTimeout(() => Host.say([
+    { pose: 'wave', t: '¡Mira! 🎰 En las tragaperras también puedes jugar TÚ mismo.' },
+    { pose: 'talk', t: 'Pulsa «Jugar en esta máquina» (o haz doble clic sobre ella) y entrarás dentro para darle a la palanca.', point: '#bPlay' },
+    { pose: 'ok', t: '¡Prueba suerte cuando quieras y llévate los premios!', btn: '¡Entendido! ▶', point: '#bPlay' },
+  ]), 500);
+}
 
 // Bienvenida a cada edificio: la primera vez que entras en él (en cada partida desde cero)
 const ROOM_WELCOME = {
