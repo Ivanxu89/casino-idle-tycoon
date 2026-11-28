@@ -149,7 +149,7 @@ function doPrestige() {
   prestigeArmUntil = 0;
   const keep = { chips: (S.chips || 0) + g, prestiges: (S.prestiges || 0) + 1, gems: S.gems, sound: S.sound, goal: S.goal, totalEarned: S.totalEarned,
     missions: S.missions, daily: S.daily, stats: S.stats, security: S.security, boost: S.boost,
-    secIntroReset: S.secIntroReset, secWelcome: S.secWelcome, welcomed: S.welcomed, roomWelcome: S.roomWelcome };
+    secIntroReset: S.secIntroReset, secWelcome: S.secWelcome, playTip: S.playTip, welcomed: S.welcomed, roomWelcome: S.roomWelcome };
   S = Object.assign(freshState(), keep);
   giveTestBonus();
   RT.clear(); WALK = []; closeModal(); goRoom(0);

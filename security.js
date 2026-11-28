@@ -38,7 +38,7 @@ function securityIntro() {
 
 function guardHit(px, py) {
   const [x, y] = toRoom(px, py), [gx, gy] = guardPos();
-  return Math.abs(x - gx) < 48 && y > gy - 160 && y < gy + 24;
+  return Math.abs(x - gx) < 58 && y > gy - 200 && y < gy + 24;
 }
 
 // Atlas de acción (ACT.cw x ANIM.ch, base ANIM.base): 0-3 correr · 4 placaje en plancha · 5 en el suelo mareado · 6 victoria · 7 sin aliento
@@ -116,7 +116,7 @@ function drawGuard() {
     ctx.restore(); return;
   }
   const sheet = IMG['guard_' + k], act = IMG['guardAct_' + k], backSheet = IMG['guardBack_' + k]; if (!sheet) return;
-  const h = 150 + k * 4, s = h / ANIM.idleH;
+  const h = 185 + k * 5, s = h / ANIM.idleH; // a la escala de los clientes
   const running = G.mode === 'chase' || (G.mode === 'back' && G.t <= 0);
   // fotograma: [hoja, índice]
   let img = null, useAct = !!act && G.mode !== 'post' && G.mode !== 'react', f, bob = 0, sx = 1, sy = 1, lift = 0;

@@ -6,7 +6,7 @@ const SPR = {};
 // tragaperras y mesas tienen 5 aspectos (0-4)
 const spriteTier = (T, t) => Math.min(t, 4); // key `${type}_${tier}` -> sprite de la máquina en ese nivel visual
 const AVATARS = Object.keys(PLAYERS);
-const UI_IMGS = ['ui_coin', 'ui_coins', 'ui_gem', 'ui_bag', 'ui_lock'];
+const UI_IMGS = ['ui_coin', 'ui_coins', 'ui_gem', 'ui_lock', 'ui_wallet'];
 const SYM_IMGS = ['sym_7', 'sym_cherry', 'sym_bell', 'sym_bar', 'sym_diamond', 'sym_lemon', 'sym_star', 'sym_crown',
   // símbolos temáticos de cada tragaperras
   'sym_orange', 'sym_watermelon', 'sym_ingot', 'sym_pearl', 'sym_lantern', 'sym_ccoin', 'sym_scarab', 'sym_eye', 'sym_ankh',
@@ -406,11 +406,12 @@ function drawMachine(r, i, m) {
 }
 // Mesas: los jugadores fijos vienen ya sentados en el dibujo de cada mesa (Magnific, 5 niveles) y el sitio
 // de delante a la izquierda está libre (sin silla). Ahí está de pie el cliente que eliges, de espaldas mirando
-// a la mesa. Más adelante cada cliente tendrá su propia silla.  u,v = pies (0-1 en la mesa)
-const TABLE_SEAT = { bingo: { u: 0.25, v: 0.86 }, poker: { u: 0.17, v: 0.80 }, blackjack: { u: 0.14, v: 0.86 } };
+// a la mesa. Más adelante cada cliente tendrá su propia silla.
+// u,v = pies (0-1 en la mesa) · h = altura del cliente en proporción a la mesa, para que vaya a la escala de los sentados
+const TABLE_SEAT = { bingo: { u: 0.25, v: 0.86, h: 0.62 }, poker: { u: 0.17, v: 0.80, h: 0.62 }, blackjack: { u: 0.14, v: 0.86, h: 0.62 } };
 function drawTableSeat(g, m, A, i) {
   const S0 = TABLE_SEAT[m.type]; if (!S0) return;
-  drawPlayerBack(ctx, g.x + g.w * S0.u, g.y + g.h * S0.v, 140, m.player, time + i, A.cheer, false);
+  drawPlayerBack(ctx, g.x + g.w * S0.u, g.y + g.h * S0.v, g.h * S0.h, m.player, time + i, A.cheer, false);
 }
 function drawLabels(r, i, m, now) {
     const T = TYPES[m.type], g = mGeom(i, m), sx = SPOTS[i][0];
@@ -527,7 +528,7 @@ let DOOR_IN = [0.10, 0.70], DOOR = [-0.04, 0.70];
 function setRoomGeom(r) {
   const Gm = geomOf(r);
   FLOOR = Gm.floor; SPOT_UV = Gm.spots; SPOTS = SPOT_UV.map(([u, v]) => floorPt(u, v));
-  DOOR_IN = [0.10, Gm.door]; DOOR = [-0.04, Gm.door]; GUARD_UV = [0.07, Gm.door - 0.14];
+  DOOR_IN = [0.10, Gm.door]; DOOR = [-0.04, Gm.door]; GUARD_UV = [0.06, Gm.door - 0.08]; // vigilante pegado a la puerta
 }
 const EMO = ['😍', '🤑', '🎰', '✨', '🍀', '😎', '🥳'];
 const PID_LIST = Object.keys(PLAYERS);

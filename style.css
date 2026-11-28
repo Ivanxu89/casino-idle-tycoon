@@ -271,6 +271,13 @@ body.in-slot .room-arrow{opacity:0;pointer-events:none}
 /* anfitrión (host.js) */
 .host{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 30% 80%,#3b167099,#0a0418cc);display:flex;align-items:flex-end;justify-content:center;gap:0;padding:0 2vw}
 .host.hidden{display:none}
+.host-ring{position:fixed;border:5px solid #ffcf3f;border-radius:18px;box-shadow:0 0 0 4px #fff9,0 0 34px 8px #ffcf3fcc,inset 0 0 20px #ffcf3f88;pointer-events:none;animation:ringPulse .9s ease-in-out infinite;z-index:2}
+.host-ring.hidden{display:none}
+.host-copy{position:absolute;left:3px;top:3px}.host-copy>*{pointer-events:none}
+.host.pointing{justify-content:flex-start}.host.pointing .host-fig{width:min(34vh,36vw);height:min(62vh,66vw)}  /* el anfitrión se aparta a la izquierda y deja ver el panel */
+.host-hand{position:absolute;left:50%;top:100%;font-size:44px;transform:translateX(-50%);filter:drop-shadow(0 4px 6px #000a);animation:handTap .9s ease-in-out infinite}
+@keyframes ringPulse{50%{transform:scale(1.06)}}
+@keyframes handTap{50%{transform:translate(-50%,-12px)}}
 .host-fig{width:min(42vh,46vw);height:min(76vh,84vw);flex:none;cursor:pointer;animation:hostIn .5s cubic-bezier(.2,1.4,.4,1)}
 .host-spr{width:100%;height:100%;background-repeat:no-repeat;background-size:400% 100%;transform-origin:50% 100%;filter:drop-shadow(0 10px 20px #000a)}
 .host-bub{position:relative;align-self:center;max-width:min(520px,52vw);margin-bottom:12vh;background:#fff;color:#2a1240;border:5px solid #ffcf3f;border-radius:26px;padding:18px 22px 16px;
