@@ -528,7 +528,7 @@ let DOOR_IN = [0.10, 0.70], DOOR = [-0.04, 0.70];
 function setRoomGeom(r) {
   const Gm = geomOf(r);
   FLOOR = Gm.floor; SPOT_UV = Gm.spots; SPOTS = SPOT_UV.map(([u, v]) => floorPt(u, v));
-  DOOR_IN = [0.10, Gm.door]; DOOR = [-0.04, Gm.door]; GUARD_UV = [0.07, Gm.door - 0.14];
+  DOOR_IN = [0.10, Gm.door]; DOOR = [-0.04, Gm.door]; GUARD_UV = [0.06, Gm.door - 0.08]; // vigilante pegado a la puerta
 }
 const EMO = ['😍', '🤑', '🎰', '✨', '🍀', '😎', '🥳'];
 const PID_LIST = Object.keys(PLAYERS);
